@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantopia</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img class="brand-logo" src="images/plant website logo.png" alt="Pots & Seeds logo" />
+      <div>
+        <div class="brand-name">Plantopia</div>
+        <div class="brand-tag">Grow Your Greens</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="#planters">Planters</a>
+      <a href="#artificial-planters">Artificial Planters</a>
+      <a href="#seeds">Seeds</a>
+      <a href="#why-us">Why Us</a>
+      <a href="#contact">Contact</a>
+      <button class="cart-icon" type="button" aria-label="Cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 .001 4A2 2 0 0 0 17 18ZM6.2 5l.7 3h11.5l-1.4 7.1a2 2 0 0 1-2 1.6H9a2 2 0 0 1-2-1.6L5.3 4H3a1 1 0 1 1 0-2h3a1 1 0 0 1 1 .8l.2 1.2Z" />
+        </svg>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">Fresh looks for green spaces</p>
+        <h1>Plantopia pots & seeds for every space — stylish planters for décor, and seed packs for fresh starts.</h1>
+        <p class="subcopy">
+          Curated indoor and outdoor planters, cute artificial plant collections, and seed varieties with clear sowing guides.
+        </p>
+        <div class="hero-actions">
+          <a class="cta" href="#planters">Explore Best Sellers</a>
+          <a class="ghost" href="#contact">Get Growing Guide</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <span>120+</span>
+            <p>Pot styles</p>
+          </div>
+          <div>
+            <span>35</span>
+            <p>Seed varieties</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="images/website photo.png" alt="Pots and seeds on a wooden table with lush plants" />
+        </div>
+      </div>
+    </section>
+
+    <section id="planters" class="section">
+      <div class="section-head">
+        <h2>Indoor & Outdoor Planters</h2>
+      </div>
+      <div id="planters-grid" class="grid"></div>
+    </section>
+
+    <section id="artificial-planters" class="section soft">
+      <div class="section-head">
+        <h2>Artificial Planters</h2>
+      </div>
+      <div id="artificial-planters-grid" class="grid"></div>
+    </section>
+
+    <section id="seeds" class="section">
+      <div class="section-head">
+        <h2>Seed Varieties</h2>
+        <p>Each pack includes sowing guide, light needs, and maintenance tips.</p>
+      </div>
+      <div id="seeds-grid" class="grid"></div>
+    </section>
+
+    <dialog id="productModal" class="product-modal">
+      <button id="closeModal" class="ghost modal-close" type="button">Close</button>
+      <div id="productModalContent"></div>
+    </dialog>
+
+    <aside id="cartPanel" class="cart-panel">
+      <div class="cart-panel-head">
+        <h3>Your Cart</h3>
+        <button id="closeCart" class="ghost" type="button">Close</button>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-panel-foot">
+        <div class="cart-total">
+          <span>Total</span>
+          <strong id="cartTotal">₹0</strong>
+        </div>
+        <button class="cta" type="button">Checkout</button>
+      </div>
+    </aside>
+
+    <section id="why-us" class="section soft">
+      <div class="section-head">
+        <h2>Why Plantopia</h2>
+        <p>We curate durable pots, healthy seed packs, and plant-ready support.</p>
+      </div>
+      <div class="benefits">
+        <div class="benefit">
+          <h3>Placement-first design</h3>
+          <p>Every pot is tagged by where it fits: rails, walls, shelves, desks, or patios.</p>
+        </div>
+        <div class="benefit">
+          <h3>Weather-smart materials</h3>
+          <p>UV protection, drainage, and frost resistance for outdoor lines.</p>
+        </div>
+        <div class="benefit">
+          <h3>Clear seed guidance</h3>
+          <p>Simple sowing instructions, light needs, and watering routines.</p>
+        </div>
+        <div class="benefit">
+          <h3>Curated décor bundles</h3>
+          <p>Artificial plants with cute pots styled by room type.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="section-head">
+        <h2>Contact & Enquiry</h2>
+        <p>Questions about pot sizing or seed selection? We reply within 24 hours.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Contact Details</h3>
+          <p>Plantopia Studio</p>
+          <p>22, 3rd Main Road, Indiranagar, Bengaluru, Karnataka 560038</p>
+          <p>Email: hello@plantopia.com</p>
+          <p>Phone: +91 98765 43210</p>
+          <p>Hours: Mon–Sat, 9:00 AM–7:00 PM</p>
+        </div>
+        <form class="enquiry">
+          <h3>Send an Enquiry</h3>
+          <label>
+            Full Name
+            <input type="text" placeholder="Your name" />
+          </label>
+          <label>
+            Email
+            <input type="email" placeholder="you@example.com" />
+          </label>
+          <label>
+            What do you need?
+            <select>
+              <option>Pots for indoor spaces</option>
+              <option>Pots for outdoor spaces</option>
+              <option>Artificial plant collections</option>
+              <option>Seed varieties</option>
+              <option>Bulk or gifting</option>
+              <option>Others</option>
+            </select>
+          </label>
+          <label>
+            Message
+            <textarea rows="4" placeholder="Tell us your space, size, and style."></textarea>
+          </label>
+          <button class="cta" type="submit">Submit Enquiry</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Plantopia. Pots, seeds, and décor for every green corner.</p>
+  </footer>
+
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

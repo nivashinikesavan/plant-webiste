@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plantopia Admin</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <img class="brand-logo" src="images/plant website logo.png" alt="Plantopia logo" />
+      <div>
+        <div class="brand-name">Plantopia</div>
+        <div class="brand-tag">Admin Studio</div>
+      </div>
+    </div>
+    <nav class="nav">
+      <a href="index.html">Back to Site</a>
+    </nav>
+  </header>
+
+  <main class="admin-shell">
+    <section id="loginCard" class="admin-login">
+      <div class="admin-header">
+        <h2>Admin Login</h2>
+      </div>
+      <p class="form-hint">Authorized team only (Firebase Auth).</p>
+      <form id="loginForm" class="admin-form">
+        <label>Email *<input id="adminUser" type="email" required /></label>
+        <label>Password *
+          <input id="adminPass" type="password" required />
+        </label>
+        <button id="togglePasswordBtn" class="ghost" type="button" aria-label="Show password">Show password</button>
+        <button class="cta" type="submit">Sign in</button>
+        <p id="loginError" class="form-status"></p>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="admin-panel hidden">
+      <div class="admin-header">
+        <div>
+          <h2>Manage Collections</h2>
+          <p id="saveStatus" class="form-status"></p>
+          <p id="firestoreStatus" class="form-status" data-state="disconnected">Firestore Disconnected</p>
+        </div>
+        <div class="admin-header-actions">
+          <button id="saveActiveBtn" class="cta" type="button">Save</button>
+          <button id="logoutBtn" class="ghost" type="button">Log out</button>
+        </div>
+      </div>
+
+      <div class="admin-note">
+        Fields marked with * are required and will appear on the customer page.
+      </div>
+
+      <div class="admin-tabs">
+        <button class="active" data-tab="planters">Planters</button>
+        <button data-tab="artificialPlanters">Artificial Planters</button>
+        <button data-tab="seeds">Seeds</button>
+      </div>
+
+      <div class="admin-grid">
+        <div>
+          <form id="planters-form" class="admin-form" data-collection="planters">
+            <h3>Planters</h3>
+            <label>Name *<input name="name" type="text" required /></label>
+            <label>Price (₹) *<input name="price" type="text" required /></label>
+            <label>Description *<textarea name="description" rows="2" required></textarea></label>
+            <label>Color *<input name="color" type="text" required /></label>
+            <label>Stock *<input name="stock" type="text" required /></label>
+            <label>Offer<input name="offer" type="text" /></label>
+            <label>Material *<input name="material" type="text" required /></label>
+            <label>Suitable For *<input name="suitableFor" type="text" placeholder="Rails, walls, shelves" required /></label>
+            <label>Indoor/Outdoor *<input name="indoorOutdoor" type="text" required /></label>
+            <label>Image from folder
+              <select name="imageSelect" data-image-select="planters" required>
+                <option value="">Select image</option>
+              </select>
+            </label>
+            <p class="form-hint">Choose an image from your project folder.</p>
+            <button class="cta" type="submit">Save Planter</button>
+            <button class="ghost" type="button" data-reset>Clear</button>
+            <p class="form-status" data-status></p>
+          </form>
+
+          <form id="artificialPlanters-form" class="admin-form hidden" data-collection="artificialPlanters">
+            <h3>Artificial Planters</h3>
+            <label>Name *<input name="name" type="text" required /></label>
+            <label>Price (₹) *<input name="price" type="text" required /></label>
+            <label>Description *<textarea name="description" rows="2" required></textarea></label>
+            <label>Color *<input name="color" type="text" required /></label>
+            <label>Stock *<input name="stock" type="text" required /></label>
+            <label>Offer<input name="offer" type="text" /></label>
+            <label>Material *<input name="material" type="text" required /></label>
+            <label>Suitable For *<input name="suitableFor" type="text" placeholder="Desks, shelves" required /></label>
+            <label>Indoor/Outdoor *<input name="indoorOutdoor" type="text" required /></label>
+            <label>Image from folder
+              <select name="imageSelect" data-image-select="artificialPlanters" required>
+                <option value="">Select image</option>
+              </select>
+            </label>
+            <p class="form-hint">Choose an image from your project folder.</p>
+            <button class="cta" type="submit">Save Artificial Planter</button>
+            <button class="ghost" type="button" data-reset>Clear</button>
+            <p class="form-status" data-status></p>
+          </form>
+
+          <form id="seeds-form" class="admin-form hidden" data-collection="seeds">
+            <h3>Seeds</h3>
+            <label>Name *<input name="name" type="text" required /></label>
+            <label>Price (₹) *<input name="price" type="text" required /></label>
+            <label>Quantity *<input name="quantity" type="text" placeholder="e.g., 40 seeds" required /></label>
+            <label>Description *<textarea name="description" rows="2" required></textarea></label>
+            <label>Suitable For *<input name="suitableFor" type="text" placeholder="Balcony pots, raised beds" required /></label>
+            <label>Sow *<input name="sow" type="text" placeholder="Depth, germination" required /></label>
+            <label>Maintain *<input name="maintain" type="text" placeholder="Light, watering" required /></label>
+            <label>Stock *<input name="stock" type="text" required /></label>
+            <label>Offer<input name="offer" type="text" /></label>
+            <label>Image from folder
+              <select name="imageSelect" data-image-select="seeds" required>
+                <option value="">Select image</option>
+              </select>
+            </label>
+            <p class="form-hint">Choose an image from your project folder.</p>
+            <button class="cta" type="submit">Save Seed Variety</button>
+            <button class="ghost" type="button" data-reset>Clear</button>
+            <p class="form-status" data-status></p>
+          </form>
+        </div>
+
+        <div>
+          <div id="planters-list" class="admin-list"></div>
+          <div id="artificialPlanters-list" class="admin-list hidden"></div>
+          <div id="seeds-list" class="admin-list hidden"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="firebase-config.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+  <script src="image-manifest.js"></script>
+  <script src="db.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
