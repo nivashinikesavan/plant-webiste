@@ -214,10 +214,19 @@ const openModal = (item, collectionName) => {
   modal.showModal();
 };
 
+const triggerCartGlow = () => {
+  if (!cartToggleBtn) return;
+  cartToggleBtn.classList.add("glow");
+  window.setTimeout(() => {
+    cartToggleBtn.classList.remove("glow");
+  }, 700);
+};
+
 const getCartKey = (item, collectionName) => `${collectionName}:${item.id || item.docId}`;
 
 const addToCart = (item, collectionName) => {
   const key = getCartKey(item, collectionName);
+  const offerValue = Number(String(item.offer ?? "").replace(/[^0-9.]/g, ""));
   const existing = cart.get(key);
   if (existing) {
     existing.qty += 1;
@@ -228,12 +237,14 @@ const addToCart = (item, collectionName) => {
       collection: collectionName,
       name: item.name || "Untitled",
       price: Number(item.price) || 0,
+      offer: Number.isFinite(offerValue) && offerValue > 0 ? offerValue : 0,
       imageUrl: normalizeImagePath(item.imageUrl),
       qty: 1,
       lastAdded: Date.now()
     });
   }
   renderCart();
+  triggerCartGlow();
 };
 
 const updateCartQty = (key, delta) => {
@@ -254,7 +265,9 @@ const renderCart = () => {
 
   const entries = Array.from(cart.values()).sort((a, b) => b.lastAdded - a.lastAdded);
   entries.forEach((entry) => {
-    total += entry.price * entry.qty;
+    const discount = entry.offer ? entry.price * (entry.offer / 100) : 0;
+    const finalPrice = Math.max(0, entry.price - discount);
+    total += finalPrice * entry.qty;
     count += entry.qty;
 
     const row = document.createElement("div");
@@ -302,7 +315,11 @@ const renderCart = () => {
 
     const price = document.createElement("div");
     price.className = "cart-price";
-    price.textContent = `₹${entry.price}`;
+    if (entry.offer) {
+      price.innerHTML = `<span class="price-strike">₹${entry.price}</span><span class="price-final">₹${finalPrice}</span>`;
+    } else {
+      price.textContent = `₹${finalPrice}`;
+    }
 
     row.append(img, info, price);
     cartItemsEl.appendChild(row);

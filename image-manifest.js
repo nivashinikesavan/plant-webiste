@@ -1,9 +1,12 @@
 window.PLANTOPIA_IMAGE_OPTIONS = {
   planters: [
     "images/planters/galssplanter.jpeg",
-    "images/planters/mangowoodplanters.png",
-    "images/planters/wallplanetr.jpeg"
+    "images/planters/mangowoodplanters.png"
   ],
-  artificialPlanters: [],
-  seeds: []
+  artificialPlanters: [
+    "images/artificial planters/wallplanetr.jpeg"
+  ],
+  seeds: [
+    "images/seeds/tomatoseed.png"
+  ]
 };
